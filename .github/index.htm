@@ -1,0 +1,48 @@
+void handleRoot() {
+  String html = R"rawliteral(
+    <!DOCTYPE html><html>
+    <head>
+      <title>ESP32 Car Control</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body { text-align: center; font-family: sans-serif; }
+        button {
+          width: 100px; height: 50px;
+          font-size: 16px; margin: 10px;
+        }
+      </style>
+      <script>
+        function sendCommand(cmd) {
+          fetch("/" + cmd);
+        }
+
+        function setupButton(id, command) {
+          const btn = document.getElementById(id);
+          btn.addEventListener('mousedown', () => sendCommand(command));
+          btn.addEventListener('mouseup', () => sendCommand('S'));
+          btn.addEventListener('touchstart', () => sendCommand(command));
+          btn.addEventListener('touchend', () => sendCommand('S'));
+        }
+
+        window.onload = () => {
+          setupButton("forward", "F");
+          setupButton("backward", "B");
+          setupButton("left", "L");
+          setupButton("right", "R");
+        };
+      </script>
+    </head>
+    <body>
+      <h2>ESP32 Web Controlled Car</h2>
+      <div>
+        <button id="forward">Forward</button><br>
+        <button id="left">Left</button>
+        <button id="right">Right</button><br>
+        <button id="backward">Backward</button>
+      </div>
+    </body>
+    </html>
+  )rawliteral";
+
+  server.send(200, "text/html", html);
+}
